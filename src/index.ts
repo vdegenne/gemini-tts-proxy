@@ -64,6 +64,10 @@ app.use(
 	'*',
 	cors({
 		origin: function (origin) {
+			if (config.corsOrigins.includes('*')) {
+				return '*'
+			}
+
 			if (/^https?:\/\/localhost(?::\d+)?$/.test(origin)) {
 				return origin
 			}
@@ -72,6 +76,7 @@ app.use(
 		},
 		allowMethods: ['GET', 'POST', 'OPTIONS'],
 		allowHeaders: ['Content-Type', 'Authorization', 'x-goog-api-key'],
+		maxAge: 86400,
 	}),
 )
 
