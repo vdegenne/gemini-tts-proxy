@@ -194,6 +194,9 @@ async function synthesize(
 					speech_config: [
 						{
 							voice: options.voice,
+							...(options.languageCode
+								? { language: options.languageCode }
+								: {}),
 						},
 					],
 				},
