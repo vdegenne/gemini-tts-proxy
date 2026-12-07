@@ -186,12 +186,26 @@ async function synthesize(
 			})
 		}
 
+		const languageNames = new Intl.DisplayNames(['en'], {
+			type: 'language',
+			languageDisplay: 'standard',
+		})
+
+		const languageInstruction = options.languageCode
+			? `Speak the input text in ${languageNames.of(options.languageCode) ?? options.languageCode}. Preserve the original wording and do not translate it.`
+			: null
+
+		const systemInstruction =
+			[languageInstruction, options.systemInstruction]
+				.filter(Boolean)
+				.join('\n\n') || null
+
 		if (options.model.startsWith('gemini-3.8-')) {
 			logger.info('gemini', 'Using Interactions API', {
 				model: options.model,
 				voice: options.voice,
 				language: options.languageCode ?? null,
-				systemInstruction: options.systemInstruction ?? null,
+				systemInstruction,
 			})
 
 			const requestStartedAt = Date.now()
@@ -205,11 +219,11 @@ async function synthesize(
 							{
 								type: 'text',
 								text: options.input,
-								annotations: options.systemInstruction
+								annotations: systemInstruction
 									? [
 											{
 												type: 'speech_metadata',
-												style: options.systemInstruction,
+												style: systemInstruction,
 											},
 										]
 									: undefined,
@@ -263,7 +277,7 @@ async function synthesize(
 				model: options.model,
 				voice: options.voice,
 				languageCode: options.languageCode ?? null,
-				systemInstruction: options.systemInstruction ?? null,
+				systemInstruction,
 			})
 
 			const requestStartedAt = Date.now()
@@ -275,8 +289,8 @@ async function synthesize(
 						role: 'user',
 						parts: [
 							{
-								text: options.systemInstruction
-									? `${options.systemInstruction}\n\n${options.input}`
+								text: systemInstruction
+									? `${systemInstruction}\n\n${options.input}`
 									: options.input,
 							},
 						],
