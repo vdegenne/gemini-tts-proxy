@@ -204,6 +204,7 @@ async function synthesize(
 			logger.info('gemini', 'Using Interactions API', {
 				model: options.model,
 				voice: options.voice,
+				text: options.input,
 				language: options.languageCode ?? null,
 				systemInstruction,
 			})
@@ -276,6 +277,7 @@ async function synthesize(
 			logger.info('gemini', 'Using Generate Content API', {
 				model: options.model,
 				voice: options.voice,
+				text: options.input,
 				languageCode: options.languageCode ?? null,
 				systemInstruction,
 			})
