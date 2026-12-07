@@ -18,3 +18,5 @@ admin-scripts/serviceAccountKey.json
 # Firebase debug logs
 firebase-debug.log
 firestore-debug.log
+
+/data/gemini
