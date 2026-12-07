@@ -10,12 +10,7 @@ import { AccessError, resolveApiKey } from './access.js'
 import { isFirebaseConfigured, isFirebaseInitialized } from './auth.js'
 import { getCacheSnapshot, getSpeech } from './cache.js'
 import { config } from './config.js'
-import {
-	GEMINI_TTS_MODELS,
-	GEMINI_TTS_VOICES,
-	type Model,
-	type Voice,
-} from './core.js'
+import { MODELS, VOICES, type Model, type Voice } from './core.js'
 import { normalizeGeminiError } from './gemini-error.js'
 import { logger } from './logger.js'
 import { getStatsSnapshot } from './stats.js'
@@ -104,7 +99,7 @@ app.get('/health', (c) => {
 
 app.get('/v1/voices', (c) => {
 	return c.json({
-		voices: GEMINI_TTS_VOICES.map(function (voice) {
+		voices: VOICES.map(function (voice) {
 			return {
 				id: voice,
 				name: voice,
@@ -129,19 +124,19 @@ app.get('/v1/audio/speech', async (c) => {
 		)
 	}
 
-	if (!GEMINI_TTS_MODELS.includes(model as Model)) {
+	if (!MODELS.includes(model as Model)) {
 		return c.json(
 			{
-				error: `Unsupported model. Supported models: ${GEMINI_TTS_MODELS.join(', ')}`,
+				error: `Unsupported model. Supported models: ${MODELS.join(', ')}`,
 			},
 			400,
 		)
 	}
 
-	if (!GEMINI_TTS_VOICES.includes(voice as Voice)) {
+	if (!VOICES.includes(voice as Voice)) {
 		return c.json(
 			{
-				error: `Unsupported voice. Supported voices: ${GEMINI_TTS_VOICES.join(', ')}`,
+				error: `Unsupported voice. Supported voices: ${VOICES.join(', ')}`,
 			},
 			400,
 		)
