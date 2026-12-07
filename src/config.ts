@@ -17,8 +17,12 @@ function getPositiveInteger(name: string, fallback: number): number {
 }
 
 const mib = 1024 * 1024
+const nodeEnv = process.env.NODE_ENV ?? 'production'
 
 export const config = {
+	nodeEnv,
+	isDevelopment: nodeEnv.startsWith('dev'),
+
 	// Server
 	host: process.env.HOST ?? '127.0.0.1',
 	port: getPositiveInteger('PORT', 3000),
